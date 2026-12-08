@@ -15,7 +15,7 @@ class AuthResetPasswordTest(BackendApiTestCase):
         with self.app.app_context():
             for phone in self.test_phones:
                 db.session.execute(
-                    db.text("delete from auth.password_resets where phone = :phone"),
+                    db.text("delete from app_auth.password_resets where phone = :phone"),
                     {"phone": phone}
                 )
                 # Supprimer le client et l'utilisateur s'ils existent
@@ -82,7 +82,7 @@ class AuthResetPasswordTest(BackendApiTestCase):
         # 3. Récupérer l'OTP depuis la base de données
         with self.app.app_context():
             otp_record = db.session.execute(
-                db.text("select * from auth.password_resets where phone = :phone and used = false"),
+                db.text("select * from app_auth.password_resets where phone = :phone and used = false"),
                 {"phone": "+2250100000099"}
             ).mappings().first()
             self.assertIsNotNone(otp_record)
@@ -161,7 +161,7 @@ class AuthResetPasswordTest(BackendApiTestCase):
         self.assertEqual(request_response.status_code, 500)
         with self.app.app_context():
             otp_count = db.session.execute(
-                db.text("select count(*) from auth.password_resets where phone = :phone"),
+                db.text("select count(*) from app_auth.password_resets where phone = :phone"),
                 {"phone": "+2250100000077"}
             ).scalar_one()
         self.assertEqual(otp_count, 0)

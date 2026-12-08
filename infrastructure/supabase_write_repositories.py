@@ -78,14 +78,14 @@ class SupabaseAuthRepository:
         return dict(row) if row else None
 
     def create_password_reset(self, *, phone: str, email: str, otp_code: str, expires_at: Any) -> dict[str, Any]:
-        """Crée une entrée d'OTP de réinitialisation dans la table auth.password_resets."""
+        """Crée une entrée d'OTP de réinitialisation dans la table app_auth.password_resets."""
         import uuid
         from datetime import datetime, timezone
         row = (
             db.session.execute(
                 text(
                     """
-                    insert into auth.password_resets (id, phone, email, otp_code, expires_at, used, created_at)
+                    insert into app_auth.password_resets (id, phone, email, otp_code, expires_at, used, created_at)
                     values (cast(:id as uuid), :phone, :email, :otp_code, :expires_at, false, :created_at)
                     returning *
                     """
@@ -111,7 +111,7 @@ class SupabaseAuthRepository:
                 text(
                     """
                     select *
-                    from auth.password_resets
+                    from app_auth.password_resets
                     where phone = :phone
                       and otp_code = :otp_code
                       and used = false
@@ -132,7 +132,7 @@ class SupabaseAuthRepository:
         db.session.execute(
             text(
                 """
-                update auth.password_resets
+                update app_auth.password_resets
                 set used = true
                 where id = cast(:id as uuid)
                 """

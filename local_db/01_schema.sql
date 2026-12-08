@@ -15,25 +15,25 @@ create table auth.users (
     updated_at       timestamptz not null default timezone('utc', now())
 );
 
-create table auth.password_resets (
-    id uuid primary key default gen_random_uuid(),
-    phone text not null,
-    email text not null,
-    otp_code text not null,
+-- ============================================================
+-- Schema APP_AUTH : réinitialisation OTP, sessions multi-apps,
+-- PIN chauffeur et journal des connexions
+-- ============================================================
+create schema if not exists app_auth;
+
+create table if not exists app_auth.password_resets (
+    id         uuid primary key default gen_random_uuid(),
+    phone      text not null,
+    email      text not null,
+    otp_code   text not null,
     expires_at timestamptz not null,
-    used boolean not null default false,
+    used       boolean not null default false,
     created_at timestamptz not null default timezone('utc', now())
 );
 
-create index password_resets_phone_idx on auth.password_resets (phone);
-create index password_resets_email_idx on auth.password_resets (lower(email));
-create index password_resets_expires_at_idx on auth.password_resets (expires_at);
-
--- ============================================================
--- Schema APP_AUTH : sessions multi-applications, PIN chauffeur
--- et journal des connexions
--- ============================================================
-create schema if not exists app_auth;
+create index if not exists password_resets_phone_idx on app_auth.password_resets (phone);
+create index if not exists password_resets_email_idx on app_auth.password_resets (lower(email));
+create index if not exists password_resets_expires_at_idx on app_auth.password_resets (expires_at);
 
 create table if not exists app_auth.refresh_tokens (
     id             uuid primary key default gen_random_uuid(),
@@ -622,6 +622,7 @@ alter table payments enable row level security;
 alter table wallets enable row level security;
 alter table wallet_entries enable row level security;
 alter table wallet_topups enable row level security;
+alter table app_auth.password_resets enable row level security;
 alter table app_auth.refresh_tokens enable row level security;
 alter table app_auth.user_pins enable row level security;
 alter table app_auth.login_attempts enable row level security;
