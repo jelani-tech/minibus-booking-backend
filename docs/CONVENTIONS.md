@@ -348,7 +348,8 @@ from logger import mask_phone
 
 ## 14. Git
 
-- Branches : `main` (prod), `dev` (intégration), branches de fonctionnalité `feat/<sujet>`.
+- Branches : `main` (prod), `dev` (intégration), branches de fonctionnalité `feat/<sujet>`, branches de correctif `fix/<sujet>`.
+- **Nouvelle branche obligatoire** : pour toute nouvelle fonctionnalité ou tout correctif (`fix`), créer une nouvelle branche partant de la branche principale (`main`) avant d'écrire du code.
 - Commits au format **Conventional Commits**, en anglais, à l'impératif :
   `feat: implement wallets`, `fix: return pickup and dropoff stop in booking response`.
   Préfixes utilisés : `feat`, `fix` ; recommandés en plus : `refactor`, `test`, `docs`, `chore`.
@@ -373,6 +374,7 @@ from logger import mask_phone
 - Vérifier la compilation rapide avant de rendre la main :
   `./venv/bin/python -m compileall -q routes infrastructure services application migrations/versions tests app.py config.py`,
   puis lancer les tests du domaine touché.
+- **Créer une branche dédiée depuis `main`** avant d'implémenter toute nouvelle fonctionnalité ou tout correctif (`fix`), sauf si la branche dédiée est déjà active ou sur consigne contraire.
 - **Ne jamais prendre l'initiative d'un commit** : aucun `git commit` (ni
   `git push`, `git commit --amend`, `git rebase`…) sans autorisation explicite
   de l'utilisateur, donnée pour ce commit-là. Une autorisation passée ne vaut

@@ -4,7 +4,7 @@ from models.public import db
 
 class PasswordReset(db.Model):
     __tablename__ = 'password_resets'
-    __table_args__ = {'schema': 'auth'}
+    __table_args__ = {'schema': 'app_auth'}
 
     id = db.Column(db.UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     phone = db.Column(db.String(50), nullable=False, index=True)
