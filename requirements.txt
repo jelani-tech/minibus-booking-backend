@@ -14,3 +14,4 @@ openpyxl
 loguru
 logtail-python
 gunicorn
+SQLAlchemy==2.0.45
